@@ -1,0 +1,16 @@
+# Build outputs
+bin/
+obj/
+*.dll
+*.pdb
+
+# IDE settings
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Distribution
+Thunderstore/
+dist/
+*.zip

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>11</LangVersion>
+    <Version>1.0.0</Version>
+    <Authors>FoldingSolid</Authors>
+    <RepositoryUrl>https://github.com/FoldingSolid/LobbyNotifier</RepositoryUrl>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\REPO\REPO_Data\Managed</ManagedDir>
+    <BepCore Condition="'$(BepCore)' == ''">$(APPDATA)\com.kesomannen.gale\repo\profiles\Default\BepInEx\core</BepCore>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(BepCore)\BepInEx.dll;$(ManagedDir)\Assembly-CSharp.dll;$(ManagedDir)\UnityEngine*.dll;$(ManagedDir)\PhotonUnityNetworking.dll;$(ManagedDir)\PhotonRealtime.dll;$(ManagedDir)\Photon3Unity3D.dll" Private="false" />
+  </ItemGroup>
+</Project>

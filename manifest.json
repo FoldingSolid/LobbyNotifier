@@ -1,0 +1,9 @@
+{
+  "name": "LobbyNotifier",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/FoldingSolid/LobbyNotifier",
+  "description": "Hear when players join or leave your R.E.P.O. room. Includes custom sounds, optional player names and host-only mode.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305"
+  ]
+}

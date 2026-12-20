@@ -41,7 +41,7 @@ LateJoinPlus can handle mid-round joins independently. LobbyNotifier does not pa
 
 Use the .NET 11 SDK, R.E.P.O. managed assemblies and BepInEx 5. Double-click `Build.bat` or run `.\Build.ps1` from PowerShell to build and run the tests. The script defaults to Steam's standard install and Gale's Default profile. Pass -ManagedDir and -BepCore to override those directories. Use `.\Build.bat -Offline` for local restore.
 
-The DLL is written to `LobbyNotifier/bin/Release/netstandard2.1/`. Place a 256 × 256 `icon.png` beside `Build.bat` to generate the ZIP in `Thunderstore/`. Custom sounds, game assemblies and test files are excluded.
+The DLL is written to `LobbyNotifier/bin/Release/netstandard2.1/`. Place a 256 × 256 `icon.png` beside `Build.bat` to generate the ZIP in the repository root. Custom sounds, game assemblies and test files are excluded.
 
 ### Multiplayer test checklist
 

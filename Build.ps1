@@ -30,8 +30,7 @@ try {
         }
     }
     finally { $img.Dispose() }
-    New-Item -ItemType Directory -Path Thunderstore -Force | Out-Null
-    $zip = "Thunderstore\LobbyNotifier-$version.zip"
+    $zip = Join-Path $PSScriptRoot "LobbyNotifier-$version.zip"
     $files = @($dll, 'manifest.json', 'README.md', 'CHANGELOG.md', 'icon.png')
     Compress-Archive -LiteralPath $files -DestinationPath $zip -Force
     Add-Type -AssemblyName System.IO.Compression.FileSystem

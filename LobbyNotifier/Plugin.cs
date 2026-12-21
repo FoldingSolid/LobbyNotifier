@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 using BepInEx;
 using LobbyNotifier.Audio;
@@ -13,14 +12,13 @@ namespace LobbyNotifier;
 [BepInPlugin(PluginInfo.Id, PluginInfo.Name, PluginInfo.Version)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    private readonly List<(string Text, double Until)> messages = new();
+    private readonly NotificationHud hud = new();
     private AlertPolicy policy = new();
     private RoomEvents events;
     private bool started;
     private Configuration settings;
     private AlertSound join, leave;
     private double quietUntil;
-    private GUIStyle style;
 
     private void Awake()
     {
@@ -56,7 +54,7 @@ public sealed class Plugin : BaseUnityPlugin
         if (!started) return;
         SceneManager.activeSceneChanged -= SceneChanged;
         PhotonNetwork.RemoveCallbackTarget(events);
-        messages.Clear();
+        hud.Clear();
     }
 
     private void OnDestroy()
@@ -68,7 +66,7 @@ public sealed class Plugin : BaseUnityPlugin
 
     private void SceneChanged(Scene previous, Scene current)
     {
-        messages.Clear();
+        hud.Clear();
         policy = new AlertPolicy();
         quietUntil = Time.realtimeSinceStartupAsDouble + settings.Grace.Value;
     }
@@ -84,31 +82,17 @@ public sealed class Plugin : BaseUnityPlugin
             settings.Suppress.Value, loading)) return;
 
         if (settings.Show.Value)
-        {
-            if (messages.Count >= 4) messages.RemoveAt(0);
-            messages.Add((AlertPolicy.Label(player.NickName, entered), now + settings.Duration.Value));
-        }
+            hud.Push(AlertPolicy.PlayerName(player.NickName), entered, now + settings.Duration.Value);
         if (cue.Volume.Value > 0 && policy.CanPlay(entered, now, settings.Cooldown.Value))
             (entered ? join : leave).Play();
     }
 
-    private void OnGUI()
+    private void LateUpdate()
     {
-        if (messages.Count == 0 || Event.current.type != EventType.Repaint) return;
+        if (!hud.HasMessages) return;
         if (!settings.Enabled.Value || !settings.Show.Value || !PhotonNetwork.InRoom)
-        {
-            messages.Clear();
-            return;
-        }
-        style ??= new GUIStyle(GUI.skin.box) { richText = false, alignment = TextAnchor.MiddleCenter,
-            clipping = TextClipping.Clip, wordWrap = false };
-        style.fontSize = Mathf.Clamp(Screen.height / 54, 14, 32);
-        float width = Mathf.Min(Screen.width - 24, style.fontSize * 26);
-        float height = style.fontSize * 2;
-        double now = Time.realtimeSinceStartupAsDouble;
-        for (int i = messages.Count - 1; i >= 0; i--)
-            if (now >= messages[i].Until) messages.RemoveAt(i);
-        for (int i = 0; i < messages.Count; i++)
-            GUI.Label(new Rect(Screen.width - width - 12, 12 + i * (height + 4), width, height), messages[i].Text, style);
+            hud.Clear();
+        else
+            hud.Tick(Time.realtimeSinceStartupAsDouble);
     }
 }

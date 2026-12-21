@@ -1,6 +1,6 @@
 # LobbyNotifier
 
-Hear R.E.P.O.’s popup opening sound when someone joins and its closing sound when someone leaves. Turn on player names for a short notification in the upper-right corner.
+Hear R.E.P.O.’s popup opening sound when someone joins and its closing sound when someone leaves. Enable `ShowNames` for brief notifications in the upper-right corner. Names use the health and stamina font when the HUD is available and the lobby or chat font otherwise. Yellow “joined” and red “left” labels stay visible even when a long name is shortened.
 
 ## Installation
 

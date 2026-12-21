@@ -18,11 +18,11 @@ internal sealed class AlertPolicy
         return true;
     }
 
-    public static string Label(string nickname, bool join)
+    public static string PlayerName(string nickname)
     {
         string name = new string((nickname ?? "").Where(c => !char.IsControl(c) &&
             c != '\u2028' && c != '\u2029').Take(40).ToArray()).Trim();
         if (name.Length > 0 && char.IsHighSurrogate(name[name.Length - 1])) name = name.Substring(0, name.Length - 1);
-        return (name.Length == 0 ? "Player" : name) + (join ? " joined" : " left");
+        return name.Length == 0 ? "Player" : name;
     }
 }
